@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RE3O — HOZ STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0a0a0c; color: #fff; font-family: 'Inter', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(calc(100% - 48px), 1180px); margin-inline: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; padding-block: 30px; }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 44px); font-weight: 700; letter-spacing: -2px; }
+    .back { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; transition: opacity .3s; }
+    .back:hover { opacity: .6; }
+    main { min-height: 70vh; display: grid; align-content: center; }
+    .label { color: #85858b; font-size: 11px; font-weight: 600; letter-spacing: 2px; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(56px, 12vw, 160px); line-height: .95; letter-spacing: -4px; margin: 14px 0 0; }
+    footer { display: flex; justify-content: space-between; padding-block: 30px; color: #85858b; font-size: 11px; letter-spacing: 1px; }
+    @media (max-width: 700px) { .container { width: calc(100% - 32px); } .logo { font-size: 30px; } .back { font-size: 10px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="logo" href="../index.html">HOZ STUDIO.</a>
+      <a class="back" href="../index.html">← BACK TO STUDIO</a>
+    </header>
+
+    <main>
+      <!-- PROJECT PAGE — built step by step -->
+      <span class="label">01 / ORIGINAL IP</span>
+      <h1>RE3O</h1>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> HOZ STUDIO.</span>
+      <span>RE3O</span>
+    </footer>
+  </div>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

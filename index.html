@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOZ STUDIO — Original Animation IPs</title>
+  <meta name="description" content="HOZ STUDIO — home of original animated worlds: Re3o, Harry V and Mems &amp; Ezez.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* DESIGN SETTINGS — CHANGE ANYTIME */
+      --background: #0a0a0c;
+      --text: #ffffff;
+      --muted: #b5b5ba;
+
+      --card-gap: 12px;
+      --card-radius: 12px;
+
+      --motion-width: 1fr;
+      --animation-width: 1fr;
+
+      --desktop-card-ratio: 2 / 3;
+      --mobile-card-ratio: 4 / 5;
+
+      --page-width: 1180px;
+      --page-padding: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(calc(100% - var(--page-padding) * 2), var(--page-width));
+      margin-inline: auto;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 30px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.6;
+    }
+
+    /* HOMEPAGE CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--card-gap);
+      margin-top: 18px;
+    }
+
+    .card {
+      position: relative;
+      aspect-ratio: var(--desktop-card-ratio);
+      overflow: hidden;
+      border-radius: var(--card-radius);
+      isolation: isolate;
+      background: #20232b;
+      display: block;
+    }
+
+    .card.re3o  { background: #2a2433; }
+    .card.harry { background: #34303c; }
+    .card.mems  { background: #22292b; }
+
+    .media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,0.35);
+      font-size: 11px;
+      letter-spacing: 2px;
+      background: linear-gradient(
+        140deg,
+        rgba(255,255,255,0.07),
+        transparent 65%
+      );
+    }
+
+    .card video {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transition:
+        transform 0.5s ease,
+        opacity 0.5s ease;
+    }
+
+    .card video.ready {
+      opacity: 1;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.22) 0%,
+        transparent 32%,
+        transparent 48%,
+        rgba(0,0,0,0.78) 100%
+      );
+      z-index: 1;
+      transition: background 0.5s ease;
+    }
+
+    .number {
+      position: absolute;
+      top: 28px;
+      left: 28px;
+      z-index: 2;
+      color: rgba(255,255,255,0.8);
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .card-content {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      bottom: 30px;
+      z-index: 2;
+      transition: transform 0.5s ease;
+    }
+
+    .card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(24px, 2.6vw, 40px);
+      line-height: 1.02;
+      letter-spacing: -1.5px;
+      margin: 0 0 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+    }
+
+    .arrow {
+      font-size: 24px;
+      transition: transform 0.5s ease;
+    }
+
+    /* CINEMATIC HOVER */
+    @media (hover: hover) {
+      .card:hover video {
+        transform: scale(1.02);
+      }
+
+      .card:hover .card-content {
+        transform: translateY(-4px);
+      }
+
+      .card:hover .arrow {
+        transform: translate(4px, -4px);
+      }
+    }
+
+    /* SECONDARY SECTIONS */
+    .info {
+      padding-block: 110px 45px;
+      max-width: 650px;
+    }
+
+    .info h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+    }
+
+    .info p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    /* ABOUT HOZA — EDITORIAL INTRO */
+    .about-info {
+      max-width: 760px;
+    }
+
+    .about-info .about-eyebrow {
+      margin: 0 0 12px;
+      color: #85858b;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .about-info h2 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .about-info .about-role {
+      margin: 0 0 6px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .about-info .about-focus {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+
+    .about-info .about-motto {
+      margin: 30px 0 20px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(25px, 3.5vw, 36px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.8px;
+    }
+
+    .about-info .about-description {
+      max-width: 650px;
+      margin: 0 0 14px;
+    }
+
+    .about-info .about-specialties-label {
+      margin: 30px 0 7px;
+      color: #85858b;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .about-info .about-specialties {
+      margin: 0;
+      color: #c4c4c8;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    /* CONTACT LINKS */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 15px 18px;
+      border: 1px solid rgba(255,255,255,0.20);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.035);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .contact-link:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.55);
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 30px;
+      color: #85858b;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 700px) {
+      :root {
+        --page-padding: 16px;
+      }
+
+      header {
+        padding-block: 23px;
+      }
+
+      .logo {
+        font-size: 34px;
+      }
+
+      nav {
+        gap: 16px;
+      }
+
+      nav a {
+        font-size: 10px;
+        letter-spacing: 0.7px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        margin-top: 12px;
+      }
+
+      .card {
+        aspect-ratio: var(--mobile-card-ratio);
+      }
+
+      .card h2 {
+        font-size: clamp(25px, 7vw, 36px);
+      }
+
+      .number {
+        top: 20px;
+        left: 20px;
+      }
+
+      .card-content {
+        left: 22px;
+        right: 22px;
+        bottom: 24px;
+      }
+
+      .info {
+        padding-top: 75px;
+      }
+    }
+
+    /* CLIENTS — 3 MOVING ROWS */
+    body {
+      overflow-x: hidden;
+    }
+
+    .clients {
+      padding-top: 110px;
+    }
+
+    .clients-head {
+      margin-bottom: 34px;
+    }
+
+    .clients-head .eyebrow {
+      margin: 0 0 12px;
+      color: #85858b;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .clients-head h2 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .marquee {
+      /* full screen width, outside the page container */
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      display: grid;
+      gap: 14px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .marquee-row {
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marquee-left var(--duration, 60s) linear infinite;
+    }
+
+    .marquee-row.to-right .marquee-track {
+      animation-name: marquee-right;
+    }
+
+    .client {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 200px;
+      height: 112px;
+      margin-right: 14px;
+      padding: 18px 26px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.025);
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .client img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      opacity: 0.85;
+      transition: opacity 0.3s;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    .client:hover {
+      border-color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .client:hover img {
+      opacity: 1;
+    }
+
+    @keyframes marquee-left {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes marquee-right {
+      from { transform: translate3d(-50%, 0, 0); }
+      to   { transform: translate3d(0, 0, 0); }
+    }
+
+    @media (max-width: 700px) {
+      .clients {
+        padding-top: 75px;
+      }
+
+      .marquee {
+        gap: 10px;
+      }
+
+      .client {
+        width: 150px;
+        height: 86px;
+        padding: 14px 18px;
+        margin-right: 10px;
+        border-radius: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    
+/* Mobile Homepage - Animation First */
+@media (max-width: 700px) {
+
+  .card.re3o  { order: 1; }
+  .card.harry { order: 2; }
+  .card.mems  { order: 3; }
+
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="top">
+
+    <header>
+      <a class="logo" href="#top">HOZ STUDIO.</a>
+
+      <nav>
+        <a href="#clients">CLIENTS</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="cards" aria-label="Studio projects">
+
+        <!-- 01 — RE3O -->
+        <a class="card re3o" href="re3o/index.html">
+          <div class="media">
+            <div class="placeholder">RE3O</div>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="re3o/videos/card.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="overlay"></div>
+          <span class="number">01 / ORIGINAL IP</span>
+
+          <div class="card-content">
+            <h2>RE3O</h2>
+            <div class="card-footer">
+              <span>EXPLORE PROJECT</span>
+              <span class="arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 02 — HARRY V -->
+        <a class="card harry" href="harry-v/index.html">
+          <div class="media">
+            <div class="placeholder">HARRY V</div>
+            <video autoplay muted loop playsinline preload="metadata" poster="harry-v/videos/harry-v-cover.jpg">
+              <source src="harry-v/videos/card.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="overlay"></div>
+          <span class="number">02 / ORIGINAL IP</span>
+
+          <div class="card-content">
+            <h2>HARRY V</h2>
+            <div class="card-footer">
+              <span>EXPLORE PROJECT</span>
+              <span class="arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 03 — MEMS & EZEZ -->
+        <a class="card mems" href="mems-ezez/index.html">
+          <div class="media">
+            <div class="placeholder">MEMS &amp; EZEZ</div>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="mems-ezez/videos/card.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="overlay"></div>
+          <span class="number">03 / ORIGINAL IP</span>
+
+          <div class="card-content">
+            <h2>MEMS<br>&amp; EZEZ</h2>
+            <div class="card-footer">
+              <span>EXPLORE PROJECT</span>
+              <span class="arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+      </section>
+
+      <section class="clients" id="clients" aria-labelledby="clients-title">
+        <div class="clients-head">
+          <p class="eyebrow">BRANDS I'VE WORKED WITH</p>
+          <h2 id="clients-title">CLIENTS.</h2>
+        </div>
+
+        <div class="marquee">
+          <div class="marquee-row to-left"><div class="marquee-track"></div></div>
+          <div class="marquee-row to-right"><div class="marquee-track"></div></div>
+          <div class="marquee-row to-left"><div class="marquee-track"></div></div>
+        </div>
+      </section>
+
+      <section class="info about-info" id="about" aria-labelledby="about-title">
+        <p class="about-eyebrow">THE STUDIO BEHIND THE WORLDS</p>
+        <h2 id="about-title">ABOUT HOZ STUDIO.</h2>
+        <p class="about-role">2D/3D Creator | Animation Artist</p>
+        <p class="about-focus">Characters • Environments • Stories</p>
+
+        <h3 class="about-motto">As long as we breathe, we create.</h3>
+
+        <p class="about-description">
+          I bring stylized worlds and character-driven stories to life through
+          animation, character design, and visual development.
+        </p>
+        <p class="about-description">
+          I'm always looking to collaborate with talented, passionate people
+          to create something unique, meaningful, and exciting.
+        </p>
+
+        <p class="about-specialties-label">SPECIALTIES</p>
+        <p class="about-specialties">
+          3D Modeling · Character Animation · Rigging · Stylized Art ·
+          Character Design · Visual Development · Motion Design ·
+          Real-Time Visualization · Game Art &amp; Prototyping
+        </p>
+      </section>
+
+      <section class="info" id="contact">
+        <h2>Let's connect.</h2>
+        <p>Have a project or collaboration in mind? Reach out on Instagram or WhatsApp.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://www.instagram.com/hozaanimates/" target="_blank" rel="noopener noreferrer" aria-label="HOZ Studio Animation on Instagram">
+            <span>INSTAGRAM / ANIMATION</span><span aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-link" href="https://www.instagram.com/hozamotion/" target="_blank" rel="noopener noreferrer" aria-label="HOZ Studio Motion on Instagram">
+            <span>INSTAGRAM / MOTION</span><span aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-link" href="https://wa.me/201067143129?text=Hi%20HOZ%20Studio%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat with HOZ Studio on WhatsApp">
+            <span>WHATSAPP</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> HOZ STUDIO.</span>
+      <span>ORIGINAL ANIMATION IPs</span>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    /* CLIENTS — logo file names (images/clients/NAME.png). Row 1 & 3 move left, row 2 moves right. */
+    const clientRows = [
+      ['hydrating-the-974', 'soqotra', 'al-farid-hospital', 'hues', 'joy-makers', 'seha-track', 'shade-perfumes', 'carfection', 'sard', 'ecoluxia', 'details-by-m', 'aljoudi-wellness-spa', 'doha-healthcare', 'kickers-academy', 'gold-emblem', 'tiki-mask', 'umami-sushi'],
+      ['bliss', 'coffeista', 'hakima', 'framez', 'world-education', 'ironmist', 'lohom', 'capital', 'harry-v', 'jarzeem-realty', '6am-espresso', 'hussein-youssef', 'gusto-italiano', 'naam', 'hani-mousa-salon', 'code-crafter'],
+      ['scrumchus', 'royale-noir', 'la-vita-twin', 'ajina-bakery', 'shake-and-go', 'high-protein', 'cs-marine', 'wow-bus', 'yarnista', 'oz-pure', 'decoration', 'united-architects', 'al-mohtaref', 'bukshisha', 'fayrouz-transport', 'logo-m']
+    ];
+
+    const MARQUEE_SPEED = 45; // pixels per second — same for all rows
+
+    function buildMarquee() {
+      const tracks = document.querySelectorAll('.marquee-track');
+
+      tracks.forEach((track, i) => {
+        const names = clientRows[i] || [];
+        track.innerHTML = '';
+
+        const makeSet = () => {
+          const set = document.createDocumentFragment();
+          names.forEach(slug => {
+            const item = document.createElement('div');
+            item.className = 'client';
+            const img = document.createElement('img');
+            img.src = 'images/clients/' + slug + '.png';
+            img.alt = slug.replace(/-/g, ' ') + ' logo';
+            img.draggable = false;
+            item.appendChild(img);
+            set.appendChild(item);
+          });
+          return set;
+        };
+
+        // fill at least one screen width, then duplicate it for a seamless loop
+        track.appendChild(makeSet());
+        let guard = 0;
+        while (track.scrollWidth < window.innerWidth && guard++ < 10) {
+          track.appendChild(makeSet());
+        }
+        const half = track.scrollWidth;
+        track.append(...Array.from(track.children).map(el => {
+          const copy = el.cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          return copy;
+        }));
+
+        track.style.setProperty('--duration', (half / MARQUEE_SPEED) + 's');
+      });
+    }
+
+    buildMarquee();
+    document.fonts && document.fonts.ready.then(buildMarquee);
+
+    let lastWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (Math.abs(window.innerWidth - lastWidth) > 80) {
+        lastWidth = window.innerWidth;
+        buildMarquee();
+      }
+    });
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    const videos = document.querySelectorAll('.card video');
+
+    videos.forEach(video => {
+      video.addEventListener('loadeddata', () => {
+        video.classList.add('ready');
+      });
+    });
+
+    if (reduceMotion) {
+      videos.forEach(video => video.pause());
+    } else if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const video = entry.target;
+
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+
+      videos.forEach(video => observer.observe(video));
+    }
+  </script>
+
+</body>
+</html>
