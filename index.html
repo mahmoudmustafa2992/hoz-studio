@@ -538,6 +538,50 @@
   .card.mems  { order: 3; }
 
 }
+    /* PROJECTS — HORIZONTAL CARDS */
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      aspect-ratio: 16 / 9;
+      background: #16161a;
+    }
+    .card.re3o {
+      grid-column: 1 / -1;
+      aspect-ratio: 21 / 9;
+    }
+    .card.re3o img.cover {
+      object-position: center top;
+    }
+    .card .overlay {
+      background: linear-gradient(to bottom, transparent 35%, rgba(0,0,0,0.78) 100%);
+    }
+    .card-content {
+      left: 28px;
+      right: 28px;
+      bottom: 26px;
+    }
+    .card h2 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: clamp(26px, 3vw, 40px);
+      letter-spacing: -1px;
+      margin: 0 0 12px;
+    }
+    .card-footer {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+    }
+    @media (hover: hover) {
+      .card:hover img.cover { transform: scale(1.03); }
+    }
+    @media (max-width: 700px) {
+      .cards { grid-template-columns: 1fr; gap: 12px; }
+      .card, .card.re3o { aspect-ratio: 16 / 10; }
+      .card-content { left: 20px; right: 20px; bottom: 18px; }
+    }
   </style>
 </head>
 
@@ -558,63 +602,36 @@
     <main>
       <section class="cards" aria-label="Studio projects">
 
-        <!-- 01 — RE3O -->
         <a class="card re3o" href="re3o/index.html">
-          <div class="media">
-            <div class="placeholder">RE3O</div>
-            <video autoplay muted loop playsinline preload="metadata">
-              <source src="re3o/videos/card.mp4" type="video/mp4">
-            </video>
-          </div>
-
+          <img class="cover" src="re3o/images/cover.jpg" alt="Re3o lab cover">
           <div class="overlay"></div>
-          <span class="number">01 / ORIGINAL IP</span>
-
           <div class="card-content">
             <h2>RE3O</h2>
             <div class="card-footer">
-              <span>EXPLORE PROJECT</span>
-              <span class="arrow">↗</span>
+              <span>ANIMATION PROJECT</span>
+              <span>EXPLORE ↗</span>
             </div>
           </div>
         </a>
-
-        <!-- 02 — HARRY V -->
         <a class="card harry" href="harry-v/index.html">
-          <div class="media">
-            <div class="placeholder">HARRY V</div>
-            <img class="cover" src="harry-v/images/harry-v-syko-concept.jpg" alt="Harry V concept art">
-          </div>
-
+          <img class="cover" src="harry-v/images/cover.jpg" alt="Harry V cover">
           <div class="overlay"></div>
-          <span class="number">02 / ORIGINAL IP</span>
-
           <div class="card-content">
             <h2>HARRY V</h2>
             <div class="card-footer">
-              <span>EXPLORE PROJECT</span>
-              <span class="arrow">↗</span>
+              <span>ANIMATION PROJECT</span>
+              <span>EXPLORE ↗</span>
             </div>
           </div>
         </a>
-
-        <!-- 03 — MEMS & EZEZ -->
         <a class="card mems" href="mems-ezez/index.html">
-          <div class="media">
-            <div class="placeholder">MEMS &amp; EZEZ</div>
-            <video autoplay muted loop playsinline preload="metadata">
-              <source src="mems-ezez/videos/card.mp4" type="video/mp4">
-            </video>
-          </div>
-
+          <img class="cover" src="mems-ezez/images/cover.jpg" alt="Mems &amp; Ezez cover">
           <div class="overlay"></div>
-          <span class="number">03 / ORIGINAL IP</span>
-
           <div class="card-content">
-            <h2>MEMS<br>&amp; EZEZ</h2>
+            <h2>MEMS &amp; EZEZ</h2>
             <div class="card-footer">
-              <span>EXPLORE PROJECT</span>
-              <span class="arrow">↗</span>
+              <span>ANIMATION PROJECT</span>
+              <span>EXPLORE ↗</span>
             </div>
           </div>
         </a>
